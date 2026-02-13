@@ -28,7 +28,7 @@ A high-performance, SEO-optimized blog platform built with Next.js, featuring St
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Pujitha-png/next.js-seo-blog.git
    cd nextjs-seo-blog
    ```
 
