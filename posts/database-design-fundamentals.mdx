@@ -1,0 +1,92 @@
+---
+title: 'Database Design Fundamentals'
+date: '2023-11-23'
+author: 'Emily Davis'
+tags: ['Database', 'SQL', 'Design']
+excerpt: 'Master database design principles for robust applications.'
+---
+
+# Database Design Fundamentals
+
+Good database design is crucial for application performance and maintainability. Let's explore the core principles.
+
+## Normalization
+
+Reduce data redundancy through normalization:
+
+```sql
+-- ❌ Denormalized
+CREATE TABLE orders (
+  id INT,
+  customer_name VARCHAR(100),
+  customer_email VARCHAR(100),
+  product_name VARCHAR(100),
+  order_date DATE
+);
+
+-- ✅ Normalized
+CREATE TABLE customers (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100)
+);
+
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  customer_id INT,
+  order_date DATE,
+  FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
+```
+
+## Indexing Strategy
+
+Use indexes wisely for performance:
+
+```sql
+-- Index frequently queried columns
+CREATE INDEX idx_email ON users(email);
+
+-- Composite index for common queries
+CREATE INDEX idx_user_status ON users(user_id, status);
+
+-- Check index performance
+EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'test@example.com';
+```
+
+## Primary and Foreign Keys
+
+Maintain data integrity:
+
+```sql
+CREATE TABLE posts (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  title VARCHAR(200),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```
+
+## Data Types
+
+Choose appropriate data types:
+
+```sql
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  price DECIMAL(10, 2),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  active BOOLEAN DEFAULT TRUE
+);
+```
+
+## Performance Tips
+
+1. Keep tables normalized
+2. Create indexes on foreign keys
+3. Use appropriate data types
+4. Monitor query performance
+5. Archive old data regularly
+
+Database design directly impacts application performance!

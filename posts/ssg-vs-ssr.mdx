@@ -1,0 +1,61 @@
+---
+title: 'Static Site Generation vs Server-Side Rendering'
+date: '2024-01-10'
+author: 'Jane Smith'
+tags: ['Next.js', 'Performance', 'SEO']
+excerpt: 'Understanding the differences between SSG and SSR and when to use each approach.'
+---
+
+# Static Site Generation vs Server-Side Rendering
+
+When building web applications with Next.js, you have multiple rendering options. Understanding the differences is crucial for building performant applications.
+
+## Static Site Generation (SSG)
+
+SSG pre-renders pages at build time and serves them as static HTML files. This is incredibly fast and perfect for content that doesn't change frequently.
+
+### Advantages
+
+- **Lightning Fast**: Served from a CDN
+- **Great for SEO**: HTML is available immediately
+- **Low Server Cost**: No computation at request time
+- **Highly Scalable**: Can handle millions of requests
+
+### Use Cases
+
+- Blog posts
+- Product pages
+- Documentation
+- Marketing pages
+
+## Server-Side Rendering (SSR)
+
+SSR renders pages on each request. This is useful for dynamic content or user-specific data.
+
+### Advantages
+
+- **Dynamic Content**: Data is fresh on every request
+- **User-Specific**: Can show different content per user
+- **Always Fresh**: No stale data
+
+### Use Cases
+
+- Real-time dashboards
+- User profiles
+- Dynamic data-driven pages
+
+## Conclusion
+
+For most content-heavy sites like blogs, **SSG is the way to go**. It provides the best performance and is perfect for SEO.
+
+```javascript
+export async function getStaticProps() {
+  const posts = getAllPosts();
+  return {
+    props: { posts },
+    revalidate: 3600, // ISR: revalidate every hour
+  };
+}
+```
+
+Choose the right approach based on your content and requirements!

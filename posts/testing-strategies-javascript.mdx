@@ -1,0 +1,98 @@
+---
+title: 'Testing Strategies for JavaScript'
+date: '2023-11-21'
+author: 'Jessica Chen'
+tags: ['Testing', 'JavaScript', 'Jest']
+excerpt: 'Comprehensive guide to testing JavaScript applications effectively.'
+---
+
+# Testing Strategies for JavaScript
+
+Writing tests ensures code reliability and makes refactoring safe. Let's explore effective testing strategies.
+
+## Unit Testing
+
+Test individual functions in isolation:
+
+```javascript
+import { sum, multiply } from './math';
+
+describe('Math functions', () => {
+  test('sum adds numbers correctly', () => {
+    expect(sum(2, 3)).toBe(5);
+    expect(sum(-1, 1)).toBe(0);
+  });
+
+  test('multiply multiplies numbers correctly', () => {
+    expect(multiply(3, 4)).toBe(12);
+    expect(multiply(0, 100)).toBe(0);
+  });
+});
+```
+
+## Integration Testing
+
+Test multiple components working together:
+
+```javascript
+describe('User authentication flow', () => {
+  test('user can sign up and log in', async () => {
+    const user = await signUp('test@example.com', 'password123');
+    expect(user.id).toBeDefined();
+
+    const loggedIn = await login('test@example.com', 'password123');
+    expect(loggedIn).toBe(true);
+  });
+});
+```
+
+## Mocking
+
+Isolate dependencies with mocks:
+
+```javascript
+jest.mock('./api');
+
+test('fetches user data', async () => {
+  api.getUser.mockResolvedValue({ id: 1, name: 'John' });
+
+  const user = await fetchUser(1);
+  expect(user.name).toBe('John');
+  expect(api.getUser).toHaveBeenCalledWith(1);
+});
+```
+
+## Snapshot Testing
+
+Capture component output:
+
+```javascript
+test('renders correctly', () => {
+  const tree = renderer.create(<MyComponent />).toJSON();
+  expect(tree).toMatchSnapshot();
+});
+```
+
+## Code Coverage
+
+Measure test coverage:
+
+```bash
+# Run tests with coverage
+jest --coverage
+
+# Target 80%+ coverage
+jest --coverage --collectCoverageFrom="src/**/*.js"
+```
+
+## Testing Best Practices
+
+1. Write tests alongside code
+2. Aim for 80%+ code coverage
+3. Use descriptive test names
+4. Keep tests small and focused
+5. Avoid testing implementation details
+6. Use fixtures for test data
+7. Test edge cases and error scenarios
+
+Well-tested code is production-ready code!

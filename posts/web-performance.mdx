@@ -1,0 +1,136 @@
+---
+title: 'Web Performance Best Practices'
+date: '2023-12-01'
+author: 'Michael Chen'
+tags: ['Performance', 'Optimization', 'Web Development']
+excerpt: 'Master essential web performance optimization techniques to create lightning-fast websites.'
+---
+
+# Web Performance Best Practices
+
+Web performance is critical for user experience and SEO rankings. In this guide, we'll explore proven techniques to optimize your website for speed.
+
+## Why Performance Matters
+
+- **User Experience**: Faster sites have lower bounce rates
+- **SEO**: Google prioritizes fast websites in search rankings
+- **Conversions**: Every 100ms delay costs you users
+- **Accessibility**: Slow sites are harder to use on slow connections
+
+## Core Web Vitals
+
+Google's Core Web Vitals measure user experience:
+
+### 1. Largest Contentful Paint (LCP)
+
+Measures loading performance. Target: **≤ 2.5 seconds**
+
+### 2. First Input Delay (FID)
+
+Measures interactivity. Target: **≤ 100 milliseconds**
+
+### 3. Cumulative Layout Shift (CLS)
+
+Measures visual stability. Target: **≤ 0.1**
+
+## Performance Optimization Techniques
+
+### 1. Image Optimization
+
+```javascript
+import Image from 'next/image';
+
+export default function OptimizedImage() {
+  return (
+    <Image
+      src="/photo.jpg"
+      alt="Optimized"
+      width={800}
+      height={600}
+      quality={75}
+      priority
+    />
+  );
+}
+```
+
+### 2. Code Splitting
+
+Only load code when needed:
+
+```javascript
+import dynamic from 'next/dynamic';
+
+const HeavyComponent = dynamic(() => import('./HeavyComponent'), {
+  loading: () => <p>Loading...</p>,
+});
+```
+
+### 3. Caching Strategies
+
+```javascript
+// Browser caching
+res.setHeader('Cache-Control', 'max-age=31536000');
+
+// Stale-while-revalidate
+res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+```
+
+## Database Query Optimization
+
+Always optimize your queries:
+
+```sql
+-- Bad: N+1 queries
+SELECT * FROM users;
+SELECT * FROM posts WHERE user_id = ?;
+
+-- Good: Join
+SELECT u.*, p.* FROM users u
+LEFT JOIN posts p ON u.id = p.user_id;
+```
+
+## Monitoring Performance
+
+Use these tools:
+
+- **Lighthouse**: Built into Chrome DevTools
+- **WebPageTest**: Detailed performance analysis
+- **PageSpeed Insights**: Google's tool
+- **Sentry**: Error and performance tracking
+
+## Performance Budget
+
+Maintain a performance budget for your application:
+
+| Metric | Budget |
+|--------|--------|
+| First Contentful Paint | 1.8s |
+| Largest Contentful Paint | 2.5s |
+| Cumulative Layout Shift | 0.1 |
+| JavaScript Bundle | 100KB |
+| CSS Bundle | 50KB |
+
+## Critical Rendering Path
+
+Optimize the steps the browser takes to render:
+
+1. **HTML parsing**: Reduce DOM depth
+2. **CSS parsing**: Minify and defer non-critical CSS
+3. **JavaScript execution**: Code split and lazy load
+4. **Rendering**: Minimize layout thrashing
+
+## Best Practices Checklist
+
+- ✅ Minify CSS, JavaScript, and HTML
+- ✅ Compress images
+- ✅ Use WebP format for images
+- ✅ Implement lazy loading
+- ✅ Cache assets effectively
+- ✅ Use a CDN
+- ✅ Enable GZIP compression
+- ✅ Defer non-critical JavaScript
+
+## Conclusion
+
+Performance optimization is an ongoing process. Regularly monitor, measure, and improve to maintain a fast user experience.

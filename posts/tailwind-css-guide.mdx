@@ -1,0 +1,54 @@
+---
+title: 'Mastering CSS-in-JS with Tailwind'
+date: '2024-01-05'
+author: 'Bob Johnson'
+tags: ['CSS', 'Tailwind', 'Styling']
+excerpt: 'Deep dive into Tailwind CSS and how to build beautiful UIs without writing CSS files.'
+---
+
+# Mastering CSS-in-JS with Tailwind
+
+Tailwind CSS has revolutionized the way we style web applications. Instead of writing traditional CSS, you compose styles using utility classes.
+
+## What is Tailwind CSS?
+
+Tailwind is a utility-first CSS framework that makes it easy to build custom designs without leaving your HTML.
+
+## Why Tailwind?
+
+### Consistency
+
+Using predefined utility classes ensures consistency across your entire application.
+
+### Productivity
+
+Write styles directly in your markup without switching contexts.
+
+### Performance
+
+Tailwind's build process purges unused CSS, resulting in smaller bundle sizes.
+
+## Example Usage
+
+Here's how you'd build a card with Tailwind:
+
+```html
+<div class="bg-white rounded-lg shadow-lg p-6">
+  <h2 class="text-2xl font-bold mb-2">Card Title</h2>
+  <p class="text-gray-600">This is a card built with Tailwind CSS.</p>
+  <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+    Click me
+  </button>
+</div>
+```
+
+## Best Practices
+
+1. Use Tailwind's config file for custom colors
+2. Extract repeated patterns into components
+3. Use the @apply directive sparingly
+4. Keep your markup clean and readable
+
+## Conclusion
+
+Tailwind CSS is a powerful tool that speeds up development while maintaining clean, maintainable code.

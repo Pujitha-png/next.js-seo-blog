@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Clash+Display:wght@400;600;700&family=Merriweather:wght@700&display=swap');
+
+:root {
+  color-scheme: light;
+}
+
+:root {
+  --bg-1: 255 250 253; /* very light */
+  --bg-2: 249 250 252;
+  --card-bg: 255 255 255;
+  --glass: 255 255 255 / 0.6;
+  --accent: 219 39 119; /* fuchsia-600 */
+  --accent-2: 20 184 166; /* teal-400 */
+  --muted: 100 116 139; /* slate-500 */
+
+  /* Font stack */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-heading: 'Clash Display', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-card-title: 'Merriweather', Georgia, serif;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Typography */
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card-title {
+  font-family: var(--font-card-title);
+  font-weight: 700;
+  color: rgb(15 23 42);
+  letter-spacing: -0.01em;
+}
+
+.card-sub-accent {
+  height: 4px;
+  width: 72px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(var(--accent),1), rgba(var(--accent-2),1));
+  margin-top: 10px;
+}
+
+/* Decorative layered background used site-wide */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 8% 18%, rgba(var(--accent),0.08) 0px, transparent 140px), radial-gradient(circle at 92% 82%, rgba(var(--accent-2),0.06) 0px, transparent 240px), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  pointer-events: none;
+  opacity: 1;
+}
+
+html[data-theme='dark'] body {
+  @apply bg-slate-950 text-slate-50;
+}
+
+code {
+  @apply font-mono text-sm;
+}
+
+pre {
+  @apply bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-auto border border-slate-200 dark:border-slate-800;
+}
+
+html[data-theme='dark'] pre {
+  @apply bg-slate-900;
+}
+
+article {
+  @apply prose prose-lg max-w-none;
+  @apply prose-headings:text-slate-900 dark:prose-headings:text-slate-50;
+  @apply prose-p:text-slate-700 dark:prose-p:text-slate-300;
+  @apply prose-a:text-blue-600 dark:prose-a:text-blue-400;
+  @apply prose-strong:text-slate-900 dark:prose-strong:text-slate-50;
+  @apply prose-code:bg-slate-100 dark:prose-code:bg-slate-800;
+  @apply prose-code:text-slate-900 dark:prose-code:text-slate-100;
+  @apply prose-code:px-1.5 dark:prose-code:px-1.5;
+  @apply prose-code:py-0.5 dark:prose-code:py-0.5;
+  @apply prose-code:rounded dark:prose-code:rounded;
+  @apply prose-pre:bg-slate-100 dark:prose-pre:bg-slate-900;
+  @apply prose-pre:text-slate-900 dark:prose-pre:text-slate-100;
+  @apply prose-blockquote:border-blue-600 dark:prose-blockquote:border-blue-400;
+}
+
+/* Brand letter styling for header */
+.brand-mark {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 6px;
+  align-items: center;
+}
+.brand-bubble {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(var(--accent),0.18), rgba(var(--accent-2),0.08));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 10px 30px rgba(99,102,241,0.08), 0 2px 6px rgba(2,6,23,0.06) inset;
+  transform: rotate(-8deg);
+}
+
+/* Card style: angled accent and soft glass */
+.post-card {
+  background-color: rgba(var(--card-bg),0.96);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(15,23,42,0.04);
+}
+.post-card::before {
+  content: '';
+  position: absolute;
+  left: -48px;
+  top: -48px;
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, rgba(var(--accent),0.14), rgba(var(--accent-2),0.10));
+  transform: rotate(18deg);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.post-accent-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, rgba(var(--accent),1), rgba(var(--accent-2),1));
+}
+.tilt-hover {
+  transform-origin: center;
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), box-shadow 300ms;
+}
+.tilt-hover:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-6deg) translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.12);
+}
+
+/* New card animation: subtle float + neon glow on hover. Keep `tilt-hover` above as a legacy option. */
+@keyframes card-float {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+  100% { transform: translateY(0) }
+}
+
+.card-animate {
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(.22,.9,.28,1), box-shadow 360ms, filter 360ms;
+  will-change: transform, box-shadow, filter;
+}
+.card-animate:hover {
+  animation: card-float 900ms ease-in-out both;
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 22px 48px rgba(2,6,23,0.14), 0 4px 12px rgba(219,39,119,0.06);
+  filter: drop-shadow(0 6px 20px rgba(219,39,119,0.06));
+}
+.card-animate:active {
+  transform: translateY(-2px) scale(0.997);
+  transition: transform 120ms;
+}
+
+/* optional subtle neon pulse on focus (keyboard accessible) */
+.card-animate:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(219,39,119,0.08);
+}
+
+html[data-theme='dark'] article {
+  @apply prose-invert;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors;
+}
+
+.prose code {
+  @apply bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-900 dark:text-slate-100;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500 dark:bg-slate-600;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-blue-600 dark:bg-blue-500 text-white;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-blue-600 dark:outline-blue-400;
+}
+
+button:focus-visible,
+a:focus-visible {
+  @apply outline-2 outline-offset-2 outline-blue-600 dark:outline-blue-400;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+a,
+input,
+textarea,
+select {
+  @apply transition-colors;
+}
+

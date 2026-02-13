@@ -1,0 +1,108 @@
+---
+title: 'API Development with Express'
+date: '2023-11-22'
+author: 'David Martinez'
+tags: ['Express', 'API', 'Node.js']
+excerpt: 'Build scalable REST APIs using Express.js framework.'
+---
+
+# API Development with Express
+
+Express.js is the most popular Node.js web framework. Let's build production-ready APIs.
+
+## Setup and Routing
+
+Create a basic Express server:
+
+```javascript
+import express from 'express';
+
+const app = express();
+app.use(express.json());
+
+// GET endpoint
+app.get('/api/posts', (req, res) => {
+  res.json({ posts: [] });
+});
+
+// POST endpoint
+app.post('/api/posts', (req, res) => {
+  const { title, content } = req.body;
+  res.status(201).json({ id: 1, title, content });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+```
+
+## Middleware
+
+Add middleware for common tasks:
+
+```javascript
+// Logging middleware
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  res.status(500).json({ error: err.message });
+});
+
+// CORS middleware
+import cors from 'cors';
+app.use(cors());
+```
+
+## Request Validation
+
+Validate incoming data:
+
+```javascript
+import { body, validationResult } from 'express-validator';
+
+app.post('/api/posts',
+  body('title').notEmpty().trim(),
+  body('content').notEmpty(),
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+    // Process valid data
+  }
+);
+```
+
+## Response Handling
+
+Return consistent responses:
+
+```javascript
+const sendResponse = (res, statusCode, data, error = null) => {
+  res.status(statusCode).json({
+    success: statusCode < 400,
+    data,
+    error
+  });
+};
+
+app.get('/api/posts', (req, res) => {
+  sendResponse(res, 200, { posts: [] });
+});
+```
+
+## Best Practices
+
+1. Use meaningful HTTP status codes
+2. Validate all input
+3. Implement proper error handling
+4. Use environment variables for config
+5. Version your API endpoints
+6. Add rate limiting
+7. Implement authentication
+
+Express makes building APIs quick and efficient!

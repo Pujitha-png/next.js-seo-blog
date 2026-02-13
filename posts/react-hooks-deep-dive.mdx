@@ -1,0 +1,102 @@
+---
+title: 'React Hooks Deep Dive'
+date: '2023-11-25'
+author: 'Sarah Wilson'
+tags: ['React', 'Hooks', 'JavaScript']
+excerpt: 'Master React Hooks with comprehensive examples and best practices.'
+---
+
+# React Hooks Deep Dive
+
+React Hooks have transformed how we write React components. Let's explore the most important hooks and how to use them effectively.
+
+## useState Hook
+
+The most basic hook for managing component state:
+
+```javascript
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+```
+
+## useEffect Hook
+
+Handle side effects in functional components:
+
+```javascript
+import { useEffect } from 'react';
+
+function DataFetcher() {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/data')
+      .then(res => res.json())
+      .then(data => setData(data));
+  }, []);
+
+  return <div>{data && <p>{data.title}</p>}</div>;
+}
+```
+
+## useContext Hook
+
+Access context values without prop drilling:
+
+```javascript
+const ThemeContext = createContext();
+
+function App() {
+  const [theme, setTheme] = useState('light');
+
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <Component />
+    </ThemeContext.Provider>
+  );
+}
+```
+
+## Custom Hooks
+
+Create reusable hook logic:
+
+```javascript
+function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        setData(data);
+        setLoading(false);
+      });
+  }, [url]);
+
+  return { data, loading };
+}
+```
+
+## Best Practices
+
+1. Only call hooks at the top level
+2. Only call hooks from React functions
+3. Use the ESLint plugin for hooks
+4. Follow naming conventions (useSomething)
+5. Keep hooks small and focused
+
+React Hooks make component logic more reusable and easier to understand!

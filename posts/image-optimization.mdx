@@ -1,0 +1,77 @@
+---
+title: 'Image Optimization in Next.js'
+date: '2023-12-28'
+author: 'Alice Wonder'
+tags: ['Next.js', 'Performance', 'Images']
+excerpt: 'How to leverage Next.js Image component for automatic optimization and best performance.'
+---
+
+# Image Optimization in Next.js
+
+Images are often the largest assets on a web page. Next.js provides built-in image optimization that can significantly improve performance.
+
+## Why Image Optimization Matters
+
+### Performance Impact
+
+Unoptimized images can account for over 50% of page load time. Optimizing images is one of the most impactful performance improvements you can make.
+
+### User Experience
+
+Faster images mean faster page loads, which leads to better user experience and lower bounce rates.
+
+## Next.js Image Component
+
+The `next/image` component provides several benefits:
+
+- **Automatic Format Conversion**: Serves modern formats like WebP
+- **Responsive Sizing**: Automatically creates multiple sizes
+- **Lazy Loading**: Images load only when needed
+- **Placeholder Support**: Blur-up or skeleton while loading
+
+## Usage Example
+
+```javascript
+import Image from 'next/image';
+
+export default function BlogImage() {
+  return (
+    <Image
+      src="/blog-image.jpg"
+      alt="Blog image"
+      width={800}
+      height={400}
+      priority
+    />
+  );
+}
+```
+
+## Configuration
+
+Configure image domains in your `next.config.js`:
+
+```javascript
+module.exports = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'example.com',
+      },
+    ],
+  },
+};
+```
+
+## Best Practices
+
+1. Always use the Image component for local and remote images
+2. Provide explicit width and height
+3. Use the priority prop for above-the-fold images
+4. Optimize source images before using them
+5. Use appropriate alt text
+
+## Conclusion
+
+By using Next.js Image optimization, you can dramatically improve your website's performance and provide a better experience for your users.
